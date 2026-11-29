@@ -1186,6 +1186,32 @@ footer .wrap.fmain{padding-block:56px 26px}
 @media (max-width:1000px){.ps-slide{grid-template-columns:1fr;min-height:0}.ps-photo{padding:16px}.ps-photo img{max-height:420px}.ps-info{padding:24px 22px 84px}.ps-thumbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px}.ps-th{flex:0 0 132px;scroll-snap-align:start}}
 @media (max-width:520px){.ps-info h3{font-size:25px}.ps-acts .btn{flex:1 1 100%;text-align:center}.ps-nav{left:22px;right:22px;justify-content:space-between}}
 .cap-aut{display:block;font-style:normal;font-size:14px;color:var(--ink-2);margin:3px 0 2px}.cap-aut::before{content:"Autoria: ";font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* v5.5 acabamento editorial */
+.sechead{align-items:flex-end}
+.sechead .eyebrow{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.prt-head .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.stats-strip{background:var(--bg);border-bottom:1px solid var(--rule)}
+.stats-strip .wrap{padding-block:34px}
+.stats-strip .hstats{display:flex;gap:0}
+.stats-strip .hstats>div{padding:0 34px;border-left:1px solid var(--rule)}
+.stats-strip .hstats>div:first-child{padding-left:0;border-left:none}
+.stats-strip .hstats dt{font-family:var(--serif);font-size:42px;line-height:1;color:var(--green);font-weight:600}
+.stats-strip .hstats dd{margin-top:8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);font-weight:600;max-width:12em}
+@media (max-width:900px){.stats-strip .hstats{display:grid;grid-template-columns:1fr 1fr;gap:22px 0}.stats-strip .hstats>div{padding:0 0 0 18px}.stats-strip .hstats>div:nth-child(odd){padding-left:0;border-left:none}.stats-strip .hstats dt{font-size:34px}}
+.areas{gap:14px;border:none}
+.arealink{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 20px!important;border:1px solid var(--rule)!important;border-radius:6px;background:var(--bg);transition:border-color .2s,box-shadow .2s,transform .2s}
+.arealink:hover{border-color:var(--green)!important;box-shadow:0 12px 26px -18px rgba(0,0,0,.35);transform:translateY(-2px)}
+.arealink .an{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--green);min-width:2ch;line-height:1}
+.arealink b{font-family:var(--serif);font-size:18px;font-weight:600}
+.arealink .ago{color:var(--ink-3);font-size:18px;transition:transform .2s,color .2s}
+.arealink:hover .ago{color:var(--green);transform:translateX(3px)}
+footer .fbr{gap:14px}
+footer .fbr .btxt b{display:block;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--on-foot);line-height:1.05}
+footer .fbr .btxt b em{font-style:normal;color:#7cc59b}
+footer .fbr .btxt small{display:block;margin-top:5px;font-size:12.5px;color:var(--on-foot-2)}
+@media (min-width:1101px){.stats-strip .wrap{flex-wrap:nowrap}.stats-strip .hactions{flex:none;display:flex;gap:10px}}
+@media (min-width:901px){.stats-strip .hstats{flex:1 1 auto;flex-wrap:nowrap;min-width:0}.stats-strip .hstats>div{padding:0 26px}.stats-strip .hstats>div:first-child{padding-left:0}}
 </style>
 </head>
 <body>
@@ -1271,7 +1297,7 @@ footer .wrap.fmain{padding-block:56px 26px}
 <div class="wrap fmain">
   <div class="cols">
     <div class="fbrand">
-      <a class="brand" href="index.html"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span><small class="pre">Editora</small><b>ANAP</b><small>Tupã · São Paulo</small></span></a>
+      <a class="brand fbr" href="index.html"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span class="btxt"><b>Editora <em>ANAP</em></b><small>Tupã · São Paulo · desde 2003</small></span></a>
       <p>Editora científica da Associação Amigos da Natureza da Alta Paulista, entidade sem fins lucrativos fundada em 14 de setembro de 2003.</p>
       <ul class="fnums"><li><b>221</b><span>obras publicadas</span></li><li><b>7</b><span>periódicos</span></li><li><b>19</b><span>séries de eventos</span></li></ul>
     </div>
