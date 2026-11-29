@@ -1,0 +1,477 @@
+<title>Editora ANAP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial publisher — dark masthead, featured title as hero, catalog shelf grid, publishing services, colophon footer */
+:root{
+  --paper:#FAFAF7;
+  --paper-2:#EFF1EC;
+  --ink:#14211C;
+  --ink-soft:#4B5A53;
+  --rule:#D5DBD4;
+  --forest:#123B2E;
+  --forest-deep:#0B261D;
+  --moss:#2F6B4F;
+  --gold:#B8892B;
+  --on-forest:#F3F1E8;
+  --on-forest-soft:#B9C8BF;
+  --display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --wrap:1200px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1714;--paper-2:#16211C;--ink:#E8ECE7;--ink-soft:#A3B1A9;--rule:#2A3832;
+  --forest:#0A1F18;--forest-deep:#061510;--moss:#6FB08D;--gold:#D9AD52;--on-forest:#F3F1E8;--on-forest-soft:#A9BBB0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1714;--paper-2:#16211C;--ink:#E8ECE7;--ink-soft:#A3B1A9;--rule:#2A3832;
+  --forest:#0A1F18;--forest-deep:#061510;--moss:#6FB08D;--gold:#D9AD52;--on-forest:#F3F1E8;--on-forest-soft:#A9BBB0;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--forest-deep)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* network bar */
+.net{background:var(--forest-deep);color:var(--on-forest-soft);font-size:12.5px}
+.net .wrap{display:flex;gap:22px;align-items:center;padding-block:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.net a{text-decoration:none;opacity:.85}
+.net a:hover{opacity:1;color:var(--on-forest)}
+.net a.here{color:var(--gold);opacity:1}
+.net .label{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-size:11px;opacity:.6}
+
+/* masthead */
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--forest);color:var(--on-forest);border-bottom:1px solid rgba(255,255,255,.08)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.mark{width:42px;height:42px;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:22px;font-style:italic;color:var(--gold);flex:none}
+.brand b{font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:.01em;display:block;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-forest-soft);margin-top:5px}
+.menu{display:flex;gap:26px;align-items:center;font-size:14.5px}
+.menu a{text-decoration:none;color:var(--on-forest-soft)}
+.menu a:hover{color:var(--on-forest)}
+.menu .cta{color:var(--forest-deep);background:var(--gold);padding:9px 16px;font-weight:600}
+.menu .cta:hover{color:var(--forest-deep);filter:brightness(1.07)}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:var(--on-forest);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--forest);flex-direction:column;align-items:stretch;gap:0;padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(255,255,255,.08)}
+  .menu.open{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .menu .cta{margin-top:12px;text-align:center;border:none}
+  .burger{display:block}
+}
+
+/* hero */
+.hero{background:var(--forest);color:var(--on-forest);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:72px 84px}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:400;margin:18px 0 22px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .lede{font-size:18.5px;color:var(--on-forest-soft);max-width:34em}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn.gold{background:var(--gold);color:var(--forest-deep)}
+.btn.gold:hover{filter:brightness(1.07)}
+.btn.line{border-color:rgba(255,255,255,.3);color:var(--on-forest)}
+.btn.line:hover{border-color:var(--on-forest)}
+.feature{display:flex;justify-content:center;position:relative}
+.feature .book{width:min(300px,100%);transform:rotate(-2deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.05)}
+.feature .tag{position:absolute;bottom:-6px;right:6%;background:var(--paper);color:var(--ink);padding:12px 16px;font-size:13px;line-height:1.35;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:220px}
+.feature .tag b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-bottom:4px;font-weight:500}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:48px;padding-block:52px 64px}.feature .tag{right:0}}
+
+/* facts strip */
+.facts{border-bottom:1px solid var(--rule);background:var(--paper)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:0}
+.fact{padding:26px 22px;border-left:1px solid var(--rule)}
+.fact:first-child{border-left:none;padding-left:0}
+.fact b{font-family:var(--display);font-weight:500;font-size:30px;display:block;line-height:1.1}
+.fact span{font-size:13.5px;color:var(--ink-soft)}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact{padding:20px 16px}.fact:nth-child(3){border-left:none;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* sections */
+section.block{padding-block:88px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(32px,4vw,48px);margin-top:10px}
+.head p{color:var(--ink-soft);max-width:34em}
+
+/* catalog */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.chip{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--ink-soft)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{font-family:var(--mono);font-size:11.5px;opacity:.6;margin-left:6px}
+.search{position:relative;width:min(300px,100%)}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;font-size:14.5px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-soft);fill:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:44px 28px}
+.item{text-decoration:none;display:flex;flex-direction:column;gap:14px;min-width:0}
+.item .book{transition:transform .25s ease,box-shadow .25s ease}
+.item:hover .book{transform:translateY(-6px);box-shadow:0 22px 34px -18px rgba(10,30,20,.55)}
+.item .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+.item .area{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+.item h3{font-size:18px;line-height:1.25}
+.item .by{font-size:13.5px;color:var(--ink-soft)}
+.item .dl{font-size:13px;font-weight:600;color:var(--moss);margin-top:2px}
+.empty{padding:40px 0;color:var(--ink-soft)}
+
+/* book cover (generated) */
+.book{aspect-ratio:2/3;max-width:100%;position:relative;overflow:hidden;color:#F6F3EA;padding:12% 11% 10%;display:flex;flex-direction:column;box-shadow:0 10px 22px -14px rgba(10,30,20,.5),inset 6px 0 0 rgba(0,0,0,.14)}
+.book::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.08) 0,rgba(255,255,255,0) 9%,rgba(0,0,0,.08) 10%,rgba(0,0,0,0) 13%);pointer-events:none}
+.book .pub{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.book .t{font-family:var(--display);font-size:clamp(15px,1.7vw,19px);line-height:1.12;margin-top:auto;text-wrap:balance;position:relative;z-index:1}
+.feature .book .t{font-size:30px}
+.feature .book .pub{font-size:10.5px}
+.book .a{font-size:10px;margin-top:10px;opacity:.82;position:relative;z-index:1;line-height:1.35}
+.feature .book .a{font-size:12.5px}
+.book .art{position:absolute;inset:0;pointer-events:none}
+.book .rule{height:1px;background:currentColor;opacity:.4;margin-top:10px;position:relative;z-index:1;width:40%}
+
+/* publish */
+.publish{background:var(--paper-2)}
+.publish .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.publish h2{font-size:clamp(34px,4.4vw,54px);margin:12px 0 20px}
+.publish .intro p{color:var(--ink-soft);font-size:17px;max-width:30em}
+.publish .intro .btn{margin-top:30px;background:var(--forest);color:var(--on-forest)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:54px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.steps .num{font-family:var(--display);font-style:italic;font-size:30px;color:var(--gold);line-height:1}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{color:var(--ink-soft);font-size:15.5px}
+.steps a{color:var(--moss);font-weight:600;font-size:14px;text-decoration:none}
+@media (max-width:860px){.publish .wrap{grid-template-columns:1fr;gap:36px}}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.pillar{padding:30px 28px 8px 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pillar + .pillar{padding-left:28px;border-left:1px solid var(--rule)}
+.pillar h3{font-size:24px}
+.pillar p{color:var(--ink-soft);font-size:15.5px}
+.pillar a{font-weight:600;font-size:14px;color:var(--moss);text-decoration:none;margin-top:4px}
+@media (max-width:820px){.pillars{grid-template-columns:1fr}.pillar + .pillar{padding-left:0;border-left:none;border-top:1px solid var(--rule)}}
+
+/* quote band */
+.band{background:var(--forest);color:var(--on-forest)}
+.band .wrap{padding-block:76px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.band blockquote{margin:0;font-family:var(--display);font-size:clamp(24px,3vw,36px);line-height:1.3;font-weight:400;max-width:28em}
+.band blockquote em{color:var(--gold)}
+.band .seal{width:120px;height:120px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);line-height:1.5}
+.band .seal b{display:block;font-family:var(--display);font-size:32px;letter-spacing:0;font-weight:500}
+@media (max-width:700px){.band .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:18px 20px;border-top:1px solid var(--rule);padding-top:24px}
+.contact dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.contact dd{margin:0;font-size:16.5px;min-width:0;overflow-wrap:anywhere}
+.copy{margin-left:8px;border:1px solid var(--rule);background:none;color:var(--ink-soft);font:inherit;font-size:12px;padding:2px 8px;cursor:pointer}
+form{display:grid;gap:14px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;color:var(--ink-soft);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:11px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{background:var(--forest);color:var(--on-forest);justify-self:start}
+.note{font-size:13.5px;color:var(--moss)}
+@media (max-width:820px){.contact .wrap{grid-template-columns:1fr;gap:44px}form .row{grid-template-columns:1fr}.contact dl{grid-template-columns:1fr;gap:4px 0}.contact dd{margin-bottom:14px}}
+
+/* footer */
+footer{background:var(--forest-deep);color:var(--on-forest-soft);font-size:14px}
+footer .wrap{padding-block:56px 32px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.cols h4{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cols a{text-decoration:none}
+.cols a:hover{color:var(--on-forest)}
+.cols .brand b{color:var(--on-forest)}
+.cols p{margin-top:16px;max-width:26em}
+.legal{margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cols{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="net" role="navigation" aria-label="Rede ANAP">
+  <div class="wrap">
+    <span class="label">Rede ANAP</span>
+    <a href="https://www.amigosdanatureza.org.br/" target="_blank" rel="noopener">Portal da ANAP</a>
+    <a href="https://www.amigosdanatureza.org/" target="_blank" rel="noopener">Associação</a>
+    <a class="here" href="#inicio">Editora ANAP</a>
+    <a href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Livraria</a>
+    <a href="https://publicacoes.amigosdanatureza.org.br/" target="_blank" rel="noopener">Periódicos</a>
+    <a href="https://www.eventoanap.org/" target="_blank" rel="noopener">Eventos</a>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Editora ANAP, início">
+      <span class="mark">A</span>
+      <span><b>Editora ANAP</b><small>Ciência · Cidade · Natureza</small></span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#publique">Publique conosco</a>
+      <a href="#qualidade">Qualidade editorial</a>
+      <a href="https://publicacoes.amigosdanatureza.org.br/" target="_blank" rel="noopener">Periódicos</a>
+      <a href="#contato">Contato</a>
+      <a class="cta" href="#publique">Enviar original</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Editora científica · Tupã, SP</span>
+        <h1>Livros que pensam a <em>cidade</em> e cuidam da <em>natureza</em>.</h1>
+        <p class="lede">A Editora ANAP publica livros, anais, periódicos e materiais educativos sobre meio ambiente, urbanismo, paisagem e sustentabilidade, com acesso aberto para que o conhecimento chegue a quem precisa dele.</p>
+        <div class="actions">
+          <a class="btn gold" href="#catalogo">Explorar o catálogo</a>
+          <a class="btn line" href="#publique">Publicar meu livro</a>
+        </div>
+      </div>
+      <div class="feature">
+        <div id="featured"></div>
+        <div class="tag"><b>Lançamento 2025</b>Plant Hunting no Cerrado Paulista · PDF gratuito</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="wrap">
+      <div class="fact"><b>2003</b><span>fundação da ANAP, entidade sem fins lucrativos</span></div>
+      <div class="fact"><b>2014</b><span>primeiras obras do catálogo editorial</span></div>
+      <div class="fact"><b>Acesso aberto</b><span>e-books para download gratuito</span></div>
+      <div class="fact"><b>ISBN</b><span>registro em todas as publicações</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="catalogo">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Obras publicadas</span>
+          <h2>Catálogo</h2>
+        </div>
+        <p>Seleção do acervo disponível na Estante da ANAP. Todos os títulos podem ser baixados gratuitamente em PDF.</p>
+      </div>
+      <div class="tools">
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por área"></div>
+        <label class="search" for="q" aria-label="Buscar título ou autor">
+          <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Buscar título ou autor">
+        </label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>Nenhum título encontrado. Tente outro termo ou limpe o filtro.</p>
+    </div>
+  </section>
+
+  <section class="block publish" id="publique">
+    <div class="wrap">
+      <div class="intro">
+        <span class="eyebrow">Para autores e organizadores</span>
+        <h2>Publique com a Editora ANAP</h2>
+        <p>Recebemos livros autorais, coletâneas, anais de eventos e manuais técnicos. Cada original passa por avaliação do Conselho Editorial e verificação de originalidade antes de seguir para produção.</p>
+        <a class="btn" href="#contato">Falar com a editora</a>
+      </div>
+      <ol class="steps">
+        <li><span class="num">1</span><div><h3>Envio da proposta</h3><p>Mande o original ou o projeto da obra com sumário e dados dos autores para análise inicial.</p></div></li>
+        <li><span class="num">2</span><div><h3>Verificação anti-plágio</h3><p>O texto é conferido por ferramenta de detecção de similaridade, conforme a política de integridade da editora.</p></div></li>
+        <li><span class="num">3</span><div><h3>Avaliação do Conselho Editorial</h3><p>Pareceristas da área avaliam mérito científico, relevância e adequação à linha editorial.</p></div></li>
+        <li><span class="num">4</span><div><h3>Produção editorial</h3><p>Revisão, diagramação, capa, ficha catalográfica e registro de ISBN.</p></div></li>
+        <li><span class="num">5</span><div><h3>Publicação e divulgação</h3><p>E-book em acesso aberto na Estante da ANAP, com opção de edição impressa e lançamento em eventos da rede.</p><a href="#contato">Consultar investimento →</a></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="qualidade">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Qualidade editorial</span>
+          <h2>Rigor científico em cada título</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><h3>Conselho Editorial</h3><p>Pesquisadores de diferentes instituições e áreas do conhecimento, renovados por mandato, responsáveis pela avaliação das obras.</p><a href="#contato">Conhecer o conselho →</a></div>
+        <div class="pillar"><h3>Qualis Livro</h3><p>Obras produzidas segundo os critérios de avaliação de livros adotados pela CAPES, para valorizar a produção de programas de pós-graduação.</p><a href="#contato">Ver critérios →</a></div>
+        <div class="pillar"><h3>Integridade e anti-plágio</h3><p>Política explícita de originalidade, com checagem de similaridade de todos os originais recebidos.</p><a href="#contato">Ler a política →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="seal"><div><b>ANAP</b>desde 2003</div></div>
+      <blockquote>Uma editora mantida pela Associação Amigos da Natureza da Alta Paulista, dedicada a <em>publicar, preservar e difundir</em> o conhecimento sobre o ambiente em que vivemos.</blockquote>
+    </div>
+  </section>
+
+  <section class="block contact" id="contato">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Contato</span>
+        <h2 style="font-size:clamp(32px,4vw,48px);margin:10px 0 28px">Fale com a editora</h2>
+        <dl>
+          <dt>E-mail</dt><dd>editoraanap@gmail.com <button class="copy" data-copy="editoraanap@gmail.com">Copiar</button></dd>
+          <dt>Telefone</dt><dd>(14) 99808-5947 <button class="copy" data-copy="(14) 99808-5947">Copiar</button></dd>
+          <dt>Endereço</dt><dd>Rua Bolívia, 88, Jardim América<br>Tupã, SP · CEP 17605-310</dd>
+          <dt>Horário</dt><dd>Segunda a sexta, das 9h às 17h</dd>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <div class="row">
+          <label for="f-nome">Nome<input id="f-nome" required placeholder="Seu nome"></label>
+          <label for="f-email">E-mail<input id="f-email" type="email" required placeholder="voce@instituicao.br"></label>
+        </div>
+        <label for="f-assunto">Assunto
+          <select id="f-assunto">
+            <option>Quero publicar um livro</option>
+            <option>Publicação de anais de evento</option>
+            <option>Dúvida sobre uma obra</option>
+            <option>Doação</option>
+            <option>Outro assunto</option>
+          </select>
+        </label>
+        <label for="f-msg">Mensagem<textarea id="f-msg" placeholder="Conte um pouco sobre sua obra ou dúvida"></textarea></label>
+        <button class="btn" type="submit">Enviar mensagem</button>
+        <p class="note" id="f-note" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#inicio"><span class="mark">A</span><span><b>Editora ANAP</b><small>Ciência · Cidade · Natureza</small></span></a>
+        <p>Editora da Associação Amigos da Natureza da Alta Paulista, pessoa jurídica de direito privado sem fins lucrativos, fundada em 14 de setembro de 2003.</p>
+      </div>
+      <div><h4>Editora</h4><ul><li><a href="#catalogo">Obras publicadas</a></li><li><a href="#publique">Publique conosco</a></li><li><a href="#qualidade">Conselho Editorial</a></li><li><a href="#qualidade">Qualis Livro</a></li><li><a href="#qualidade">Anti-plágio</a></li></ul></div>
+      <div><h4>Rede ANAP</h4><ul><li><a href="https://www.amigosdanatureza.org.br/" target="_blank" rel="noopener">Portal da ANAP</a></li><li><a href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Livraria</a></li><li><a href="https://publicacoes.amigosdanatureza.org.br/" target="_blank" rel="noopener">Periódicos</a></li><li><a href="https://www.eventoanap.org/" target="_blank" rel="noopener">Eventos</a></li></ul></div>
+      <div><h4>Apoie</h4><ul><li><a href="#contato">Doação</a></li><li><a href="#contato">Investimento</a></li><li><a href="#contato">Contato</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Editora ANAP · Associação Amigos da Natureza da Alta Paulista</span><span>Tupã · São Paulo · Brasil</span></div>
+  </div>
+</footer>
+
+<script>
+const STORE = "https://www.estantedaanap.org/product-page/";
+const AREAS = {
+  urb:{name:"Cidade e urbanismo", c:["#1F3B57","#2A4F6E"]},
+  agua:{name:"Água e território", c:["#0E5560","#13707A"]},
+  bot:{name:"Botânica e cerrado", c:["#2F5A2A","#3E7034"]},
+  amb:{name:"Meio ambiente", c:["#5A4A1E","#7A6428"]},
+  anais:{name:"Anais", c:["#4A2A3B","#63384F"]},
+  edu:{name:"Educação ambiental", c:["#7A3B22","#94502F"]}
+};
+const BOOKS = [
+  {t:"Plant Hunting no Cerrado Paulista", a:"Fernanda Silva Gomes, Victor Augusto Bincoleto, Pedro Lemos Gomes, Veridiana de Lara Weiser, Marta Enokibara", y:2025, area:"bot", slug:"plant-hunting-no-cerrado-paulista"},
+  {t:"Inteligências arquitetônicas e urbanas", area:"urb", slug:"intelig%C3%AAncias-arquitet%C3%B4nicas-e-urbanas-1"},
+  {t:"Geoprocessamento aplicado ao estudo de bacias hidrográficas: práticas com QGIS", a:"Donizeti Aparecido Pastori Nicolete, Edson Luís Piroli", y:2024, area:"agua", slug:"geoprocessamento-aplicado-ao-estudo-de-bacias-hidrogr%C3%A1ficas-pr%C3%A1ticas-com-qgis"},
+  {t:"Bacias hidrográficas e segurança hídrica", a:"Edson Luís Piroli (org.)", y:2024, area:"agua", slug:"bacias-hidrogr%C3%A1ficas-e-seguran%C3%A7a-h%C3%ADdrica"},
+  {t:"100 Praças de Cuiabá: materialização da apropriação do espaço público", area:"urb", slug:"100-pra%C3%A7as-de-cuiab%C3%A1-materializa%C3%A7%C3%A3o-da-apropria%C3%A7%C3%A3o-do-espa%C3%A7o-p%C3%BAblico"},
+  {t:"Pensar o habitat a partir da cultura e da virtualidade", area:"urb", slug:"pensar-o-habitat-a-partir-da-cultura-e-da-virtualidade"},
+  {t:"Meio Ambiente: temas emergentes da contemporaneidade", area:"amb", slug:"meio-ambiente-temas-emergentes-da-contemporaneidade"},
+  {t:"Infraestrutura, planejamento e meio ambiente", area:"urb", slug:"infraestrutura-planejamento-e-meio-ambiente"},
+  {t:"Experiências Extensionistas em Engenharia Urbana", area:"urb", slug:"experi%C3%AAncias-extensionistas-em-engenharia-urbana"},
+  {t:"Flora Ruderal da Campina Experimental: Parte II", area:"bot", slug:"flora-ruderal-da-campina-experimental-parte-ii"},
+  {t:"Espécies Daninhas na Campina Experimental do Cerrado", area:"bot", slug:"esp%C3%A9cies-daninhas-na-campina-experimental-do-cerrado"},
+  {t:"Brasil Urbano", area:"urb", slug:"brasil-urbano"},
+  {t:"Paisagem", area:"urb", slug:"paisagem"},
+  {t:"A Menina Água e os Agrotóxicos", area:"edu", slug:"a-menina-%C3%A1gua-e-os-agrot%C3%B3xicos"},
+  {t:"Jornal Educativo Socioambiental EcoLegal", area:"edu", slug:"jornal-educativo-socioambiental-ecolegal-ed-5"},
+  {t:"Anais do Congresso Latino-americano de Desenvolvimento Sustentável · vol. III", area:"anais", slug:"anais-do-congresso-latino-americano-de-desenvolvimento-sustent%C3%A1vel-vol-iii"},
+  {t:"Anais do Congresso Latino-americano de Desenvolvimento Sustentável · vol. II", area:"anais", slug:"anais-do-congresso-latino-americano-de-desenvolvimento-sustent%C3%A1vel-vol-ii"},
+  {t:"Anais do Congresso Latino-americano de Desenvolvimento Sustentável · vol. I", area:"anais", slug:"anais-do-congresso-latino-americano-de-desenvolvimento-sustent%C3%A1vel-vol-i"},
+  {t:"Anais do Simpósio Brasileiro Cidade, Paisagem e a Natureza · vol. II", area:"anais", slug:"anais-do-simp%C3%B3sio-brasileiro-cidade-paisagem-e-a-natureza"},
+  {t:"Anais do Simpósio Brasileiro Cidade, Paisagem e a Natureza · vol. I", area:"anais", slug:"anais-do-simp%C3%B3sio-brasileiro-cidade-paisagem-e-a-natureza-vol-i"}
+];
+
+// Generated typographic cover: one motif per area, varied by title hash.
+function hash(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)}
+function motif(area,h){
+  const o=.16+(h%5)*.02;
+  if(area==="urb"){let r="";for(let i=0;i<6;i++){const x=8+i*15+(h>>i)%6,w=8+(h>>(i+2))%8,hh=20+(h>>(i+1))%40;r+=`<rect x="${x}" y="${150-hh}" width="${w}" height="${hh}" fill="currentColor" opacity="${o}"/>`}return r}
+  if(area==="agua"){let r="";for(let i=0;i<7;i++){const y=60+i*12;r+=`<path d="M0 ${y} Q25 ${y-8-(h>>i)%6} 50 ${y} T100 ${y}" stroke="currentColor" stroke-width="1.2" fill="none" opacity="${o+.08}"/>`}return r}
+  if(area==="bot"){let r="";for(let i=0;i<5;i++){const cx=70+(h>>i)%25,cy=20+i*14,rx=18-i*2;r+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx/2.6}" transform="rotate(${-30+(h>>(i+3))%60} ${cx} ${cy})" fill="currentColor" opacity="${o}"/>`}return r+`<path d="M78 95 C74 70 82 40 88 12" stroke="currentColor" stroke-width="1" fill="none" opacity="${o+.1}"/>`}
+  if(area==="anais"){let r="";for(let i=0;i<5;i++)r+=`<circle cx="78" cy="34" r="${8+i*9}" stroke="currentColor" stroke-width="1" fill="none" opacity="${o+.06}"/>`;return r}
+  if(area==="edu"){return `<circle cx="74" cy="36" r="${18+h%8}" fill="currentColor" opacity="${o+.04}"/><circle cx="50" cy="130" r="${30+h%10}" fill="currentColor" opacity="${o-.04}"/>`}
+  let r="";for(let i=0;i<8;i++)r+=`<line x1="0" y1="${i*20+(h%10)}" x2="100" y2="${i*20-30+(h%10)}" stroke="currentColor" stroke-width="1" opacity="${o}"/>`;return r;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function cover(b){
+  const A=AREAS[b.area],h=hash(b.t),c=A.c;
+  const ang=120+(h%60);
+  return `<div class="book" style="background:linear-gradient(${ang}deg,${c[0]},${c[1]})" role="img" aria-label="Capa de ${esc(b.t)}">
+    <svg class="art" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">${motif(b.area,h)}</svg>
+    <span class="pub">Editora ANAP</span>
+    <span class="t">${esc(b.t)}</span>
+    <span class="rule"></span>
+    ${b.a?`<span class="a">${esc(b.a.split(",").slice(0,2).join(",")+(b.a.split(",").length>2?" et al.":""))}</span>`:""}
+  </div>`;
+}
+
+document.getElementById("featured").innerHTML = cover(BOOKS[0]);
+
+const grid=document.getElementById("grid"),chips=document.getElementById("chips"),q=document.getElementById("q"),empty=document.getElementById("empty");
+let active="all";
+function renderChips(){
+  const keys=["all",...Object.keys(AREAS)];
+  chips.innerHTML=keys.map(k=>{
+    const n=k==="all"?BOOKS.length:BOOKS.filter(b=>b.area===k).length;
+    return `<button class="chip" data-k="${k}" aria-pressed="${k===active}">${k==="all"?"Todos":AREAS[k].name}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function render(){
+  const term=norm(q.value.trim());
+  const list=BOOKS.filter(b=>(active==="all"||b.area===active)&&(!term||norm(b.t+" "+(b.a||"")).includes(term)));
+  grid.innerHTML=list.map(b=>`<a class="item" href="${STORE+b.slug}" target="_blank" rel="noopener">
+      ${cover(b)}
+      <div class="meta">
+        <span class="area">${AREAS[b.area].name}${b.y?" · "+b.y:""}</span>
+        <h3>${esc(b.t)}</h3>
+        ${b.a?`<span class="by">${esc(b.a)}</span>`:""}
+        <span class="dl">Baixar PDF gratuito →</span>
+      </div></a>`).join("");
+  empty.hidden=list.length>0;
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;active=b.dataset.k;renderChips();render()});
+q.addEventListener("input",render);
+renderChips();render();
+
+// mobile menu
+const burger=document.getElementById("burger"),menu=document.getElementById("menu");
+burger.addEventListener("click",()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+menu.addEventListener("click",e=>{if(e.target.tagName==="A"){menu.classList.remove("open");burger.setAttribute("aria-expanded",false)}});
+
+// copy buttons
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{
+  const txt=btn.dataset.copy;
+  navigator.clipboard?.writeText(txt).then(()=>{btn.textContent="Copiado"},()=>{btn.textContent="Selecione e copie"}).catch(()=>{});
+  setTimeout(()=>btn.textContent="Copiar",2000);
+}));
+
+// form (prévia: sem envio real)
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const note=document.getElementById("f-note"),nome=document.getElementById("f-nome"),email=document.getElementById("f-email");
+  note.hidden=false;
+  if(!nome.value.trim()||!/\S+@\S+\.\S+/.test(email.value)){note.textContent="Preencha seu nome e um e-mail válido.";return}
+  note.textContent="Formulário de demonstração: na versão publicada, sua mensagem chegará a editoraanap@gmail.com.";
+});
+</script>
