@@ -1,6 +1,6 @@
-// Cadastro de pareceristas. Sem servidor: monta o e-mail para editoraanap@gmail.com.
+// Cadastro de pareceristas: envia direto para a planilha da editora (Google Apps Script).
 // Banco de dados: planilha Google "Cadastro de pareceristas 2027" (conta editoraanap). Cole abaixo a URL /exec do Apps Script
-// (código em _fonte/pareceristas-apps-script.gs). Se a URL estiver vazia ou falhar, o envio cai no e-mail.
+// (código em _fonte/pareceristas-apps-script.gs). Sem e-mail: se falhar, mostra aviso para tentar de novo.
 window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "https://script.google.com/macros/s/AKfycbxIhRHgxNB46YX2ajzGQgLNa0zpphhZETBv3_86OQkIAWtOkNVzjHfj7tTs8RwJxLxQ/exec";
 (function(){
   var f=document.getElementById("pform"); if(!f) return;
@@ -28,14 +28,13 @@ window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "https://script.google.com/
       ["Idiomas",multi("idiomas").join(", ")],["Pareceres por ano",val("disponibilidade")],["Declara ser doutor(a)","Sim"],["Autoriza uso dos dados (LGPD)","Sim"]];
     txt="CADASTRO DE PARECERISTA 2027 – EDITORA ANAP\n\n"+L.filter(function(x){return x[1]}).map(function(x){return x[0]+": "+x[1]}).join("\n");
     mail="mailto:"+TO+"?subject="+encodeURIComponent("Cadastro de parecerista 2027 – "+val("nome"))+"&body="+encodeURIComponent(txt);
-    function finish(){f.hidden=true;done.hidden=false;document.getElementById("pmail").href=mail;done.focus();window.scrollTo({top:done.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})}
-    if(window.PARECER_ENDPOINT){
-      var data={};L.forEach(function(x){data[x[0]]=x[1]});
-      data["Enviado em"]=new Date().toLocaleString("pt-BR");
-      fetch(window.PARECER_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
-        .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;done.querySelector("h2").textContent="Cadastro enviado!";done.querySelectorAll("p")[0].textContent="Obrigado! O Conselho Editorial vai conferir seus dados e entrará em contato por e-mail.";finish()})
-        .catch(function(){location.href=mail;finish()});
-    } else { location.href=mail; finish(); }
+    function finish(){f.hidden=true;done.hidden=false;done.focus();window.scrollTo({top:done.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})}
+    var data={};L.forEach(function(x){data[x[0]]=x[1]});
+    data["Enviado em"]=new Date().toLocaleString("pt-BR");
+    var lab=send.textContent;send.disabled=true;send.textContent="Enviando…";
+    // no-cors: o Apps Script recebe o JSON e grava na planilha; o navegador não precisa ler a resposta
+    fetch(window.PARECER_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(finish)
+      .catch(function(){send.disabled=false;send.textContent=lab;err.textContent="Não foi possível enviar agora. Verifique sua conexão com a internet e clique em enviar de novo.";err.hidden=false;err.focus&&err.focus()});
   });
-  document.getElementById("pcopy").addEventListener("click",function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent="Copiado!"},function(){b.textContent="Selecione e copie abaixo";var p=document.createElement("pre");p.className="pcopytxt";p.textContent=txt;done.appendChild(p)})});
 })();
