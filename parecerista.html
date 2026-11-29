@@ -1754,7 +1754,7 @@ window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var la
 <script>// Cadastro de pareceristas. Sem servidor: monta o e-mail para editoraanap@gmail.com.
 // Banco de dados: planilha Google "Cadastro de pareceristas 2027" (conta editoraanap). Cole abaixo a URL /exec do Apps Script
 // (código em _fonte/pareceristas-apps-script.gs). Se a URL estiver vazia ou falhar, o envio cai no e-mail.
-window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "";
+window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "https://script.google.com/macros/s/AKfycbxIhRHgxNB46YX2ajzGQgLNa0zpphhZETBv3_86OQkIAWtOkNVzjHfj7tTs8RwJxLxQ/exec";
 (function(){
   var f=document.getElementById("pform"); if(!f) return;
   var tit=document.getElementById("tit"),gate=document.getElementById("gate"),send=document.getElementById("psend"),err=document.getElementById("ferr");
