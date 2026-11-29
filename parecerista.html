@@ -1752,7 +1752,8 @@ window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var la
 })();
 </script>
 <script>// Cadastro de pareceristas. Sem servidor: monta o e-mail para editoraanap@gmail.com.
-// Para receber direto numa planilha, coloque aqui a URL de um formulário (Formspree, Google Apps Script etc.).
+// Banco de dados: planilha Google "Cadastro de pareceristas 2027" (conta editoraanap). Cole abaixo a URL /exec do Apps Script
+// (código em _fonte/pareceristas-apps-script.gs). Se a URL estiver vazia ou falhar, o envio cai no e-mail.
 window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "";
 (function(){
   var f=document.getElementById("pform"); if(!f) return;
@@ -1783,8 +1784,9 @@ window.PARECER_ENDPOINT = window.PARECER_ENDPOINT || "";
     function finish(){f.hidden=true;done.hidden=false;document.getElementById("pmail").href=mail;done.focus();window.scrollTo({top:done.getBoundingClientRect().top+scrollY-120,behavior:"smooth"})}
     if(window.PARECER_ENDPOINT){
       var data={};L.forEach(function(x){data[x[0]]=x[1]});
-      fetch(window.PARECER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
-        .then(function(r){if(!r.ok)throw 0;done.querySelector("h2").textContent="Cadastro enviado!";done.querySelectorAll("p")[0].textContent="Obrigado! O Conselho Editorial vai conferir seus dados e entrará em contato por e-mail.";finish()})
+      data["Enviado em"]=new Date().toLocaleString("pt-BR");
+      fetch(window.PARECER_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+        .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;done.querySelector("h2").textContent="Cadastro enviado!";done.querySelectorAll("p")[0].textContent="Obrigado! O Conselho Editorial vai conferir seus dados e entrará em contato por e-mail.";finish()})
         .catch(function(){location.href=mail;finish()});
     } else { location.href=mail; finish(); }
   });
