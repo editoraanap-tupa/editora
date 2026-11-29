@@ -1249,7 +1249,32 @@ footer .fbr .btxt small{display:block;margin-top:5px;font-size:12.5px;color:var(
 .medal{cursor:help}.qchip,.qb,.rv-q,.ps-q span,.evq,.evqtag{cursor:help;transition:transform .2s,box-shadow .2s}
 .qchip.qt-on,.qb.qt-on,.rv-q.qt-on,.ps-q span.qt-on,.evq.qt-on,.evqtag.qt-on{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.qtip,.qt-scale span.on,.medal.qt-on{animation:none;transition:none}}
+/* v5.7 idiomas e Libras */
+.util .langs{display:flex;align-items:center;gap:12px;white-space:nowrap;margin-left:auto}
+.util .contact-line+.langs{margin-left:0}
+.libras{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 var(--sans,system-ui);color:#fff;background:#1f5bd1;border:0;border-radius:999px;padding:6px 12px 6px 9px;cursor:pointer;transition:background .2s,transform .2s}
+.libras svg{width:16px;height:16px}
+.libras:hover,.libras:focus-visible{background:#1747a8;transform:translateY(-1px)}
+.lsw{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:2px}
+.lsw a{font:700 11.5px/1 var(--sans,system-ui);letter-spacing:.04em;color:rgba(255,255,255,.8)!important;text-decoration:none!important;padding:5px 9px;border-radius:999px;border:0!important}
+.util nav .lsw a{padding:5px 9px}
+.lsw a[aria-current]{background:#fff;color:var(--foot,#123)!important}
+.lsw a:hover{color:#fff!important}
+.lsw a[aria-current]:hover{color:var(--foot,#123)!important}
+.mlang{display:none}
+@media (max-width:900px){
+  .mainnav .mlang{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;margin-bottom:2px;border-bottom:1px solid var(--rule)}
+  .mainnav .mlang .lsw{background:var(--panel,#eef2ee)}
+  .mainnav .mlang .lsw a{font-family:var(--sans,system-ui);font-size:13px;padding:8px 13px;color:var(--ink-2)!important;display:inline-block}
+  .mainnav .mlang .lsw a::after{content:none}
+  .mainnav .mlang .lsw a[aria-current]{background:var(--green);color:#fff!important}
+  .mainnav .mlang .libras{font-size:14px;padding:9px 14px 9px 11px}
+}
+@media (max-width:760px){.util .langs{display:none}}
+/* VLibras: botão flutuante discreto acima da barra do celular */
+[vw] [vw-access-button]{z-index:90}
 </style>
+<link rel="alternate" hreflang="pt-BR" href="https://editoraanap.org/anti-plagio.html"><link rel="alternate" hreflang="en" href="https://editoraanap.org/en/anti-plagio.html"><link rel="alternate" hreflang="es" href="https://editoraanap.org/es/anti-plagio.html">
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -1264,14 +1289,15 @@ footer .fbr .btxt small{display:block;margin-top:5px;font-size:12.5px;color:var(
     <a href="https://www.edan.org.br/" target="_blank" rel="noopener">EDAN</a>
   </nav>
   <span class="contact-line"><a href="mailto:editoraanap@gmail.com">editoraanap@gmail.com</a><span class="sep"></span><a href="tel:+5514998085947">(14) 99808-5947</a></span>
+  <span class="langs"><button class="libras" type="button" data-libras aria-label="Traduzir para Libras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Libras</button><span class="lsw" role="group" aria-label="Idioma"><a data-l="pt" href="anti-plagio.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a><a data-l="en" href="en/anti-plagio.html" hreflang="en" lang="en">EN</a><a data-l="es" href="es/anti-plagio.html" hreflang="es" lang="es">ES</a></span></span>
 </div></div>
 <header class="mast"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="Editora ANAP, página inicial"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span class="bdiv" aria-hidden="true"></span><span class="btxt"><b>Editora <em>ANAP</em></b><small>Associação Amigos da Natureza da Alta Paulista</small><small class="since">Editora científica · Tupã, SP · desde 2003</small></span></a>
+  <a class="brand" href="index.html" aria-label="Editora ANAP, página inicial"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span class="bdiv" aria-hidden="true"></span><span class="btxt"><b translate="no">Editora <em>ANAP</em></b><small>Associação Amigos da Natureza da Alta Paulista</small><small class="since">Editora científica · Tupã, SP · desde 2003</small></span></a>
   <form class="hsearch" action="obras-publicadas.html" method="get" role="search"><input name="q" type="search" placeholder="Buscar título, autor ou ISBN" aria-label="Buscar no catálogo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><button type="submit">Buscar</button><div class="sugg" id="sugg" role="listbox" hidden></div></form>
   <a class="mcta" href="investimento.html">Publique conosco</a>
   <div class="mtools"><button class="ibtn" id="stoggle" type="button" aria-label="Buscar no catálogo" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="burger ibtn" id="burger" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Abrir menu"><span class="bl"></span><span class="bl"></span><span class="bl"></span></button></div>
 </div></header>
-<nav class="mainnav" id="mainnav" aria-label="Principal"><div class="wrap"><a href="index.html">Início</a><a href="obras-publicadas.html">Obras Publicadas</a><a href="qualis-livro.html">Qualis</a><a href="periodicos.html">Periódicos</a><a href="eventos.html">Eventos</a><a href="conselho-editorial.html">Conselho Editorial</a><a href="investimento.html">Publicar</a><a href="parecerista.html">Seja parecerista</a><a href="doacao.html">Dados da doação</a><a href="contato.html">Contato</a><div class="mnet"><p>Rede ANAP</p><a href="https://www.amigosdanatureza.org/" target="_blank" rel="noopener">Associação ANAP</a><a href="https://www.estantedaanap.org/" target="_blank" rel="noopener">Estante da ANAP</a><a href="https://publicacoes.amigosdanatureza.org.br/" target="_blank" rel="noopener">Periódicos ANAP</a><a href="https://www.eventoanap.org/" target="_blank" rel="noopener">Eventos ANAP</a><a href="https://educaanap.org.br/" target="_blank" rel="noopener">EducaANAP</a><a href="https://www.edan.org.br/" target="_blank" rel="noopener">EDAN</a><a href="mailto:editoraanap@gmail.com">editoraanap@gmail.com</a></div></div></nav>
+<nav class="mainnav" id="mainnav" aria-label="Principal"><div class="wrap"><div class="mlang"><span class="lsw" role="group" aria-label="Idioma"><a data-l="pt" href="anti-plagio.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a><a data-l="en" href="en/anti-plagio.html" hreflang="en" lang="en">EN</a><a data-l="es" href="es/anti-plagio.html" hreflang="es" lang="es">ES</a></span><button class="libras" type="button" data-libras aria-label="Traduzir para Libras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4.6 15.6a1.6 1.6 0 0 1 2.4-2.1L8 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Libras</button></div><a href="index.html">Início</a><a href="obras-publicadas.html">Obras Publicadas</a><a href="qualis-livro.html">Qualis</a><a href="periodicos.html">Periódicos</a><a href="eventos.html">Eventos</a><a href="conselho-editorial.html">Conselho Editorial</a><a href="investimento.html">Publicar</a><a href="parecerista.html">Seja parecerista</a><a href="doacao.html">Dados da doação</a><a href="contato.html">Contato</a><div class="mnet"><p>Rede ANAP</p><a href="https://www.amigosdanatureza.org/" target="_blank" rel="noopener">Associação ANAP</a><a href="https://www.estantedaanap.org/" target="_blank" rel="noopener">Estante da ANAP</a><a href="https://publicacoes.amigosdanatureza.org.br/" target="_blank" rel="noopener">Periódicos ANAP</a><a href="https://www.eventoanap.org/" target="_blank" rel="noopener">Eventos ANAP</a><a href="https://educaanap.org.br/" target="_blank" rel="noopener">EducaANAP</a><a href="https://www.edan.org.br/" target="_blank" rel="noopener">EDAN</a><a href="mailto:editoraanap@gmail.com">editoraanap@gmail.com</a></div></div></nav>
 <main id="conteudo">
 <section class="pagehead"><div class="wrap">
   <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span>›</span>Anti-Plágio</nav>
@@ -1293,7 +1319,7 @@ footer .fbr .btxt small{display:block;margin-top:5px;font-size:12.5px;color:var(
 <div class="wrap fmain">
   <div class="cols">
     <div class="fbrand">
-      <a class="brand fbr" href="index.html"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span class="btxt"><b>Editora <em>ANAP</em></b><small>Tupã · São Paulo · desde 2003</small></span></a>
+      <a class="brand fbr" href="index.html"><img class="logo logo-img" src="assets/fotos/logo-anap.jpg" alt="" width="187" height="240"><span class="btxt"><b translate="no">Editora <em>ANAP</em></b><small>Tupã · São Paulo · desde 2003</small></span></a>
       <p>Editora científica da Associação Amigos da Natureza da Alta Paulista, entidade sem fins lucrativos fundada em 14 de setembro de 2003.</p>
       <ul class="fnums"><li><b>221</b><span>obras publicadas</span></li><li><b>7</b><span>periódicos</span></li><li><b>19</b><span>séries de eventos</span></li></ul>
     </div>
@@ -1547,7 +1573,7 @@ window.OBRAS = [
 <script>// Menu no celular
 (function(){
   var b=document.getElementById("burger"),m=document.getElementById("mainnav");
-  if(b&&m){b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");document.documentElement.classList.toggle("navopen",o)});}
+  if(b&&m){b.addEventListener("click",function(){var hh=document.querySelector(".mast");if(hh)m.style.top=Math.round(hh.getBoundingClientRect().bottom)+"px";var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");document.documentElement.classList.toggle("navopen",o)});}
   var st=document.getElementById("stoggle"),mh=document.querySelector(".mast");
   if(st&&mh){st.addEventListener("click",function(){var o=mh.classList.toggle("sopen");st.setAttribute("aria-expanded",o);if(o){var i=mh.querySelector(".hsearch input");i&&i.focus()}});}
   var hdr=document.querySelector(".mast");if(hdr){var on=function(){hdr.classList.toggle("scrolled",scrollY>8)};addEventListener("scroll",on,{passive:true});on()}
@@ -1638,7 +1664,7 @@ window.capaHTML=function(o){
     if(box.hidden)return;
     if(e.key==="ArrowDown"){sel=Math.min(sel+1,items.length-1);hl();e.preventDefault()}
     else if(e.key==="ArrowUp"){sel=Math.max(sel-1,-1);hl();e.preventDefault()}
-    else if(e.key==="Enter"&&sel>=0){location.href="obra.html#"+items[sel].id;e.preventDefault()}
+    else if(e.key==="Enter"&&sel>=0){location.href=(window.I18N_PREFIX||"")+"obra.html#"+items[sel].id;e.preventDefault()}
     else if(e.key==="Escape"){close()}
   });
   document.addEventListener("click",function(e){if(!f.contains(e.target))close()});
@@ -1709,7 +1735,22 @@ window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var la
   addEventListener('scroll',function(){if(cur){tip.classList.remove('in');tip.hidden=true;cur.classList.remove('qt-on');cur=null;touched=null}},{passive:true});
   [].forEach.call(document.querySelectorAll(SEL),function(el){if(code(el)){el.setAttribute('tabindex',el.getAttribute('tabindex')||'0');el.removeAttribute('title')}});
 })();
+
+// Idiomas (PT/EN/ES) e Libras (VLibras, gov.br)
+(function(){
+  // o seletor de idioma leva junto a obra aberta (#id) e a busca (?q=)
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lsw a");if(!a)return;
+    var h=a.getAttribute("href").split("#")[0].split("?")[0];a.setAttribute("href",h+location.search+location.hash);
+    try{localStorage.setItem("anap-lang",a.getAttribute("data-l"))}catch(x){}});
+  [].forEach.call(document.querySelectorAll("[data-libras]"),function(b){b.addEventListener("click",function(){
+    var v=document.querySelector("[vw-access-button]");
+    if(v){v.click();var m=document.getElementById("mainnav");if(m&&m.classList.contains("open")){var bg=document.getElementById("burger");bg&&bg.click()}}
+    else window.open("https://www.gov.br/governodigital/pt-br/vlibras","_blank","noopener")});});
+})();
 </script>
 
+<!--vlibras--><div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>addEventListener("load",function(){if(window.VLibras)new window.VLibras.Widget("https://vlibras.gov.br/app")});</script><!--/vlibras-->
 </body>
 </html>

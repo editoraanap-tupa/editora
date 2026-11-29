@@ -1,7 +1,7 @@
 // Menu no celular
 (function(){
   var b=document.getElementById("burger"),m=document.getElementById("mainnav");
-  if(b&&m){b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");document.documentElement.classList.toggle("navopen",o)});}
+  if(b&&m){b.addEventListener("click",function(){var hh=document.querySelector(".mast");if(hh)m.style.top=Math.round(hh.getBoundingClientRect().bottom)+"px";var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Fechar menu":"Abrir menu");document.documentElement.classList.toggle("navopen",o)});}
   var st=document.getElementById("stoggle"),mh=document.querySelector(".mast");
   if(st&&mh){st.addEventListener("click",function(){var o=mh.classList.toggle("sopen");st.setAttribute("aria-expanded",o);if(o){var i=mh.querySelector(".hsearch input");i&&i.focus()}});}
   var hdr=document.querySelector(".mast");if(hdr){var on=function(){hdr.classList.toggle("scrolled",scrollY>8)};addEventListener("scroll",on,{passive:true});on()}
@@ -92,7 +92,7 @@ window.capaHTML=function(o){
     if(box.hidden)return;
     if(e.key==="ArrowDown"){sel=Math.min(sel+1,items.length-1);hl();e.preventDefault()}
     else if(e.key==="ArrowUp"){sel=Math.max(sel-1,-1);hl();e.preventDefault()}
-    else if(e.key==="Enter"&&sel>=0){location.href="obra.html#"+items[sel].id;e.preventDefault()}
+    else if(e.key==="Enter"&&sel>=0){location.href=(window.I18N_PREFIX||"")+"obra.html#"+items[sel].id;e.preventDefault()}
     else if(e.key==="Escape"){close()}
   });
   document.addEventListener("click",function(e){if(!f.contains(e.target))close()});
@@ -162,4 +162,16 @@ window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var la
     if(!el&&!tip.contains(e.target)&&cur){touched=null;hide()}},true);
   addEventListener('scroll',function(){if(cur){tip.classList.remove('in');tip.hidden=true;cur.classList.remove('qt-on');cur=null;touched=null}},{passive:true});
   [].forEach.call(document.querySelectorAll(SEL),function(el){if(code(el)){el.setAttribute('tabindex',el.getAttribute('tabindex')||'0');el.removeAttribute('title')}});
+})();
+
+// Idiomas (PT/EN/ES) e Libras (VLibras, gov.br)
+(function(){
+  // o seletor de idioma leva junto a obra aberta (#id) e a busca (?q=)
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".lsw a");if(!a)return;
+    var h=a.getAttribute("href").split("#")[0].split("?")[0];a.setAttribute("href",h+location.search+location.hash);
+    try{localStorage.setItem("anap-lang",a.getAttribute("data-l"))}catch(x){}});
+  [].forEach.call(document.querySelectorAll("[data-libras]"),function(b){b.addEventListener("click",function(){
+    var v=document.querySelector("[vw-access-button]");
+    if(v){v.click();var m=document.getElementById("mainnav");if(m&&m.classList.contains("open")){var bg=document.getElementById("burger");bg&&bg.click()}}
+    else window.open("https://www.gov.br/governodigital/pt-br/vlibras","_blank","noopener")});});
 })();
