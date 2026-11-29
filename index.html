@@ -1145,6 +1145,44 @@ footer .wrap.fmain{padding-block:56px 26px}
 .prt{grid-template-columns:repeat(4,minmax(0,1fr))}.prt .pk-img img{transform:none}.prt .pk:hover .pk-img img{transform:scale(1.04)}
 @media (max-width:1000px){.prt{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:700px){.prt{grid-template-columns:1fr 1fr}}
 .prt .pk-img img{object-position:50% 20%}
+/* v5.4 vitrine de impressos */
+.prt-sec{background:linear-gradient(180deg,#F1EEE7,#F7F5F0)}
+.ps{position:relative}
+.ps-stage{position:relative;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 30px 60px -40px rgba(30,40,30,.45);overflow:hidden}
+.ps-slide{display:none;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:460px}
+.ps-slide.on{display:grid;animation:psin .5s ease}
+@keyframes psin{from{opacity:0}to{opacity:1}}
+.ps-photo{all:unset;cursor:zoom-in;position:relative;display:flex;align-items:center;justify-content:center;background:#EAE6DE;padding:26px;overflow:hidden}
+.ps-photo img{max-width:100%;max-height:520px;width:auto;height:auto;display:block;border-radius:4px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.ps-zoom{position:absolute;right:14px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
+.ps-photo:hover .ps-zoom,.ps-photo:focus-visible .ps-zoom{opacity:1}
+.ps-photo:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.ps-info{padding:40px 40px 76px;display:flex;flex-direction:column;justify-content:center}
+.ps-ed{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.ps-info h3{font-family:var(--serif);font-size:clamp(26px,2.6vw,36px);line-height:1.12;margin:0 0 14px}
+.ps-info h3 em{display:block;font-style:normal;font-size:.55em;font-weight:500;line-height:1.35;color:var(--ink-2);margin-top:8px}
+.ps-q{margin:0 0 14px;display:flex;gap:6px;flex-wrap:wrap}.ps-q span{background:#1F4E79;color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.ps-info dl{margin:4px 0 22px;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px;border-top:1px solid var(--rule);padding-top:16px}
+.ps-info dt{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.ps-info dd{margin:0;color:var(--ink-2)}
+.ps-acts{display:flex;gap:10px;flex-wrap:wrap}
+.ps-nav{position:absolute;right:24px;bottom:20px;display:flex;align-items:center;gap:12px}
+.ps-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.ps-nav button:hover{border-color:var(--green);color:var(--green)}
+.ps-count{font-size:13px;color:var(--ink-3);letter-spacing:.06em}.ps-count b{color:var(--ink);font-size:15px}
+.ps-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:16px}
+.ps-th{all:unset;cursor:pointer;display:block;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--rule);opacity:.62;transition:opacity .2s,box-shadow .2s,transform .2s}
+.ps-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ps-th span{display:block;padding:7px 8px;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-th:hover{opacity:.9}
+.ps-th.on{opacity:1;box-shadow:0 0 0 2px var(--green);transform:translateY(-2px)}
+.ps-th:focus-visible{outline:3px solid var(--green)}
+.ps-lb{position:fixed;inset:0;z-index:200;background:rgba(10,14,12,.9);display:flex;align-items:center;justify-content:center;padding:24px}
+.ps-lb[hidden]{display:none}
+.ps-lb img{max-width:100%;max-height:100%;box-shadow:0 20px 60px rgba(0,0,0,.6);border-radius:4px}
+.ps-lbx{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:28px;cursor:pointer}
+@media (max-width:1000px){.ps-slide{grid-template-columns:1fr;min-height:0}.ps-photo{padding:16px}.ps-photo img{max-height:420px}.ps-info{padding:24px 22px 84px}.ps-thumbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px}.ps-th{flex:0 0 132px;scroll-snap-align:start}}
+@media (max-width:520px){.ps-info h3{font-size:25px}.ps-acts .btn{flex:1 1 100%;text-align:center}.ps-nav{left:22px;right:22px;justify-content:space-between}}
 </style>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -1331,7 +1369,111 @@ footer .wrap.fmain{padding-block:56px 26px}
 </div></section>
 <section class="block prt-sec"><div class="wrap">
   <div class="prt-head"><div><p class="eyebrow">Edições impressas</p><h2>Também em papel</h2><p>Vários títulos do catálogo ganharam edições impressas, distribuídas para bibliotecas, pesquisadores e leitores de todo o país.</p></div><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar na Livraria</a></div>
-  <div class="prt"><a class="pk" href="obra.html#forum-ambiental-uma-visao-multidisciplinar-da-questao-ambiental-2015"><span class="pk-img"><img src="capas/imp-forum-ambiental.jpg" alt="Exemplares impressos de Fórum Ambiental: uma visão multidisciplinar da questão ambiental" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa</small><b>Fórum Ambiental</b></span></a><a class="pk" href="obra.html#bacias-hidrograficas-fundamentos-e-aplicacoes-2018"><span class="pk-img"><img src="capas/imp-bacias.jpg" alt="Exemplares impressos de Bacias hidrográficas: fundamentos e aplicações" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa · 2019</small><b>Bacias hidrográficas</b></span></a><a class="pk" href="obra.html#saneamento-e-o-ambiente-2018"><span class="pk-img"><img src="capas/imp-saneamento.jpg" alt="Exemplares impressos de Saneamento e o ambiente" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa · 2019</small><b>Saneamento e o ambiente</b></span></a><a class="pk" href="obra.html#a-questao-ambiental-em-debate-pesquisas-e-praticas-2018"><span class="pk-img"><img src="capas/imp-questao-ambiental.jpg" alt="Exemplares impressos de A questão ambiental em debate: pesquisas e práticas" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa · 2018</small><b>A questão ambiental em debate</b></span></a><a class="pk" href="obra.html#cidade-sustentavel-um-conceito-em-construcao-2018"><span class="pk-img"><img src="capas/imp-cidade-sustentavel.jpg" alt="Exemplares impressos de Cidade sustentável: um conceito em construção" loading="lazy"></span><span class="pk-cap"><small>Edição impressa</small><b>Cidade sustentável</b></span></a><a class="pk" href="obra.html#meio-ambiente-gestao-e-sustentabilidade-2017"><span class="pk-img"><img src="capas/imp-meio-ambiente.jpg" alt="Exemplares impressos de Meio Ambiente: gestão e sustentabilidade" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa · 2017</small><b>Meio Ambiente</b></span></a><a class="pk" href="obra.html#recursos-hidricos-gestao-e-sustentabilidade-2016"><span class="pk-img"><img src="capas/imp-recursos-hidricos.jpg" alt="Exemplares impressos de Recursos hídricos: gestão e sustentabilidade" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa · 2017</small><b>Recursos hídricos</b></span></a><a class="pk" href="obra.html#estudos-urbanos-uma-abordagem-interdisciplinar-da-cidade-contemporanea-2016"><span class="pk-img"><img src="capas/imp-estudos-urbanos.jpg" alt="Exemplares impressos de Estudos Urbanos: uma abordagem interdisciplinar da cidade contemporânea" loading="lazy"></span><span class="pk-cap"><small>2ª edição impressa</small><b>Estudos Urbanos</b></span></a></div>
+  <div class="ps" id="ps" tabindex="-1">
+  <div class="ps-stage"><article class="ps-slide on" data-i="0" aria-hidden="false">
+  <button class="ps-photo" type="button" data-full="capas/imp-forum-ambiental.jpg" aria-label="Ampliar a foto de Fórum Ambiental"><img src="capas/imp-forum-ambiental.jpg" alt="Exemplares impressos de Fórum Ambiental: uma visão multidisciplinar da questão ambiental" loading="eager"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa</p>
+    <h3>Fórum Ambiental<em>uma visão multidisciplinar da questão ambiental</em></h3>
+    <p class="ps-q"><span>Qualis L1</span></p>
+    <dl><dt>Organização</dt><dd>Allan Leon Casemiro da Silva, Sandra Medina Benini e Leonice Seolin Dias</dd><dt>Edição digital</dt><dd>2015 · ISBN 978-85-68242-18-6 / 978-85-68242-19-3</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#forum-ambiental-uma-visao-multidisciplinar-da-questao-ambiental-2015">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="1" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-bacias.jpg" aria-label="Ampliar a foto de Bacias hidrográficas"><img src="capas/imp-bacias.jpg" alt="Exemplares impressos de Bacias hidrográficas: fundamentos e aplicações" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa · 2019</p>
+    <h3>Bacias hidrográficas<em>fundamentos e aplicações</em></h3>
+    <p class="ps-q"><span>Qualis L3</span></p>
+    <dl><dt>Autoria</dt><dd>Juliana Heloisa Pine Americo Pinheiro Sandra Medina Benini</dd><dt>Edição digital</dt><dd>2018 · ISBN 978-85-68242-82-7 / 978-85-68242-83-4</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#bacias-hidrograficas-fundamentos-e-aplicacoes-2018">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="2" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-saneamento.jpg" aria-label="Ampliar a foto de Saneamento e o ambiente"><img src="capas/imp-saneamento.jpg" alt="Exemplares impressos de Saneamento e o ambiente" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa · 2019</p>
+    <h3>Saneamento e o ambiente</h3>
+    
+    <dl><dt>Autoria</dt><dd>Sandra Medina Benini Leonice Seolin Dias Juliana Heloisa Pine Americo Pinheiro</dd><dt>Edição digital</dt><dd>2018 · ISBN 978-85-68242-85-8 / 978-85-68242-86-5</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#saneamento-e-o-ambiente-2018">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="3" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-questao-ambiental.jpg" aria-label="Ampliar a foto de A questão ambiental em debate"><img src="capas/imp-questao-ambiental.jpg" alt="Exemplares impressos de A questão ambiental em debate: pesquisas e práticas" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa · 2018</p>
+    <h3>A questão ambiental em debate<em>pesquisas e práticas</em></h3>
+    
+    <dl><dt>Organização</dt><dd>Sandra Medina Benini e Jeane Aparecida Rombi de Godoy Rosin</dd><dt>Edição digital</dt><dd>2018 · ISBN 978-85-68242-66-7 / 978-85-68242-67-4</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#a-questao-ambiental-em-debate-pesquisas-e-praticas-2018">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="4" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-cidade-sustentavel.jpg" aria-label="Ampliar a foto de Cidade sustentável"><img src="capas/imp-cidade-sustentavel.jpg" alt="Exemplares impressos de Cidade sustentável: um conceito em construção" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">Edição impressa</p>
+    <h3>Cidade sustentável<em>um conceito em construção</em></h3>
+    <p class="ps-q"><span>Qualis L2</span></p>
+    <dl><dt>Autoria</dt><dd>Jeane Ap R de Godoy Rosin Sandra Medina Benini</dd><dt>Edição digital</dt><dd>2018 · ISBN 978-85-68242-84-1 / 978-85-68242-81-0</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#cidade-sustentavel-um-conceito-em-construcao-2018">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="5" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-meio-ambiente.jpg" aria-label="Ampliar a foto de Meio Ambiente"><img src="capas/imp-meio-ambiente.jpg" alt="Exemplares impressos de Meio Ambiente: gestão e sustentabilidade" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa · 2017</p>
+    <h3>Meio Ambiente<em>gestão e sustentabilidade</em></h3>
+    
+    <dl><dt>Autoria</dt><dd>Juliana Heloisa Pine Americo Pinheiro Elisangela Medina Benini Allan Leon Casemiro da Silva</dd><dt>Edição digital</dt><dd>2017 · ISBN 978-85-68242-47-6 / 978-85-68242-49-0</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#meio-ambiente-gestao-e-sustentabilidade-2017">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="6" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-recursos-hidricos.jpg" aria-label="Ampliar a foto de Recursos hídricos"><img src="capas/imp-recursos-hidricos.jpg" alt="Exemplares impressos de Recursos hídricos: gestão e sustentabilidade" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa · 2017</p>
+    <h3>Recursos hídricos<em>gestão e sustentabilidade</em></h3>
+    <p class="ps-q"><span>Qualis L1</span></p>
+    <dl><dt>Organização</dt><dd>Juliana Heloisa Pinê Américo-Pinheiro, Sandra Medina Benini e Maria Betânia Moreira Amador</dd><dt>Edição digital</dt><dd>2016 · ISBN 978-85-68242-36-0 / 978-85-68242-41-4</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#recursos-hidricos-gestao-e-sustentabilidade-2016">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article><article class="ps-slide" data-i="7" aria-hidden="true">
+  <button class="ps-photo" type="button" data-full="capas/imp-estudos-urbanos.jpg" aria-label="Ampliar a foto de Estudos Urbanos"><img src="capas/imp-estudos-urbanos.jpg" alt="Exemplares impressos de Estudos Urbanos: uma abordagem interdisciplinar da cidade contemporânea" loading="lazy"><span class="ps-zoom" aria-hidden="true">⤢ Ampliar</span></button>
+  <div class="ps-info">
+    <p class="ps-ed">2ª edição impressa</p>
+    <h3>Estudos Urbanos<em>uma abordagem interdisciplinar da cidade contemporânea</em></h3>
+    <p class="ps-q"><span>Qualis L1</span><span>Qualis L2</span><span>Qualis L3</span></p>
+    <dl><dt>Organização</dt><dd>Sandra Medina Benini e Jeane Aparecida Rombi de Godoy Rosin, Norma Regina Truppel Constantino (Rev.)</dd><dt>Edição digital</dt><dd>2016 · ISBN 978-85-68242-15-5 / 978-85-68242-33-9 / 978-85-68242-17-9</dd></dl>
+    <div class="ps-acts"><a class="btn" href="obra.html#estudos-urbanos-uma-abordagem-interdisciplinar-da-cidade-contemporanea-2016">Ver a obra e o e-book</a><a class="btn ghost" href="https://www.estantedaanap.org/bookstore" target="_blank" rel="noopener">Comprar o impresso</a></div>
+  </div>
+</article>
+    <div class="ps-nav"><button class="ps-prev" type="button" aria-label="Anterior">‹</button><span class="ps-count"><b>01</b> / 08</span><button class="ps-next" type="button" aria-label="Próximo">›</button></div>
+  </div>
+  <div class="ps-thumbs" role="tablist"><button class="ps-th on" type="button" data-go="0" aria-label="Fórum Ambiental"><img src="capas/imp-forum-ambiental.jpg" alt="" loading="lazy"><span>Fórum Ambiental</span></button><button class="ps-th" type="button" data-go="1" aria-label="Bacias hidrográficas"><img src="capas/imp-bacias.jpg" alt="" loading="lazy"><span>Bacias hidrográficas</span></button><button class="ps-th" type="button" data-go="2" aria-label="Saneamento e o ambiente"><img src="capas/imp-saneamento.jpg" alt="" loading="lazy"><span>Saneamento e o ambiente</span></button><button class="ps-th" type="button" data-go="3" aria-label="A questão ambiental em debate"><img src="capas/imp-questao-ambiental.jpg" alt="" loading="lazy"><span>A questão ambiental em debate</span></button><button class="ps-th" type="button" data-go="4" aria-label="Cidade sustentável"><img src="capas/imp-cidade-sustentavel.jpg" alt="" loading="lazy"><span>Cidade sustentável</span></button><button class="ps-th" type="button" data-go="5" aria-label="Meio Ambiente"><img src="capas/imp-meio-ambiente.jpg" alt="" loading="lazy"><span>Meio Ambiente</span></button><button class="ps-th" type="button" data-go="6" aria-label="Recursos hídricos"><img src="capas/imp-recursos-hidricos.jpg" alt="" loading="lazy"><span>Recursos hídricos</span></button><button class="ps-th" type="button" data-go="7" aria-label="Estudos Urbanos"><img src="capas/imp-estudos-urbanos.jpg" alt="" loading="lazy"><span>Estudos Urbanos</span></button></div>
+</div>
+<div class="ps-lb" id="pslb" hidden><button class="ps-lbx" type="button" aria-label="Fechar">×</button><img alt=""></div>
+<script>// Vitrine "Também em papel": troca de destaque, miniaturas, avanço automático e ampliação da foto.
+(function(){
+  var ps=document.getElementById("ps"); if(!ps) return;
+  var sl=ps.querySelectorAll(".ps-slide"), th=ps.querySelectorAll(".ps-th"), cnt=ps.querySelector(".ps-count b"), cur=0, timer=null, n=sl.length;
+  function go(i,user){i=(i+n)%n; if(i===cur) return;
+    sl[cur].classList.remove("on");sl[cur].setAttribute("aria-hidden","true");th[cur].classList.remove("on");
+    cur=i;sl[cur].classList.add("on");sl[cur].setAttribute("aria-hidden","false");th[cur].classList.add("on");
+    cnt.textContent=(cur+1<10?"0":"")+(cur+1);
+    var t=th[cur],box=t.parentNode; if(box.scrollWidth>box.clientWidth) box.scrollTo({left:t.offsetLeft-box.clientWidth/2+t.clientWidth/2,behavior:"smooth"});
+    if(user) stop();}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function start(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; stop(); timer=setInterval(function(){go(cur+1)},6500)}
+  [].forEach.call(th,function(b){b.addEventListener("click",function(){go(+b.dataset.go,true)})});
+  ps.querySelector(".ps-prev").addEventListener("click",function(){go(cur-1,true)});
+  ps.querySelector(".ps-next").addEventListener("click",function(){go(cur+1,true)});
+  ps.addEventListener("mouseenter",stop); ps.addEventListener("focusin",stop);
+  var x0=null; ps.querySelector(".ps-stage").addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});
+  ps.querySelector(".ps-stage").addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1),true);x0=null});
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(en){en.isIntersecting&&!timer?start():(!en.isIntersecting&&stop())})},{threshold:.4}).observe(ps)} else start();
+  var lb=document.getElementById("pslb"), li=lb.querySelector("img");
+  function close(){lb.hidden=true;document.body.style.overflow=""}
+  [].forEach.call(ps.querySelectorAll(".ps-photo"),function(b){b.addEventListener("click",function(){stop();li.src=b.dataset.full;li.alt=b.querySelector("img").alt;lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector("button").focus()})});
+  lb.addEventListener("click",function(e){if(e.target!==li)close()});
+  document.addEventListener("keydown",function(e){if(!lb.hidden&&e.key==="Escape")close();else if(lb.hidden&&document.activeElement&&ps.contains(document.activeElement)){if(e.key==="ArrowRight")go(cur+1,true);if(e.key==="ArrowLeft")go(cur-1,true)}});
+})();
+</script>
 </div></section>
 
 
