@@ -120,3 +120,46 @@ window.capaHTML=function(o){
 
 // Selo fora da capa (não cobre informação da capa)
 window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var lab=o.q?'<b>Qualis Livro '+window.qBest(o.q)+'</b><small>CAPES</small>':'<b>Qualis Evento '+String(o.qe).split(' ')[0]+'</b><small>CAPES</small>';if(cls==='big')lab+='<a href="entenda-qualis.html#'+(o.q?'livro':'eventos')+'">O que isso significa?</a>';return '<div class="mrow'+(cls?' '+cls:'')+'">'+m+'<span class="ml">'+lab+'</span></div>'};
+
+// Dica interativa nos selos Qualis: mostra onde o estrato fica na escala da CAPES (livro, capítulo, periódico) ou explica o Qualis Evento.
+(function(){
+  var SEL='.medal,.qchip,.qb,.rv-q,.ps-q span,.evq,.evqtag,.qmed';
+  var LIV={L4:['Estrato mais alto','Obra de referência na área: grande originalidade e excelência editorial.'],L3:['Estrato alto','Contribuição significativa para a área, com qualidade científica e editorial reconhecidas.'],L2:['Estrato intermediário','Obra qualificada, com contribuição para a área e padrões editoriais adequados.'],L1:['Estrato de entrada','Atende aos requisitos de produção científica, com contribuição mais pontual.'],LNC:['Não classificado','Não atende aos critérios mínimos da área.']};
+  var PER=['A1','A2','A3','A4','B1','B2','B3','B4','C'];
+  var tip=document.createElement('div');tip.className='qtip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+  function code(el){var t=(el.textContent||'').replace(/\s+/g,' ');if(/E\s*·\s*F/.test(t))return 'E·F';var m=t.match(/(?:^|[^A-Za-z0-9])(LNC|L[1-4]|[EF][1-4]|A[1-4]|B[1-4])(?![0-9])/)||t.match(/(LNC|L[1-4]|[EF][1-4]|A[1-4]|B[1-4])(?![0-9])/);if(m)return m[1];if(/\bC\b/.test(t)&&el.classList.contains('rv-q'))return 'C';return null}
+  function kind(el,c){
+    if(c==='E·F')return 'ev';
+    if(/^[EF]/.test(c)&&(el.closest('.ev,.evq,.evqtag,.qchip.ev,.qevc,.evs')||/Evento/i.test(el.textContent)))return 'ev';
+    if(/^[ABC]/.test(c))return 'per';
+    if(/^L/.test(c))return (el.closest('.caps,.qcapc,.qcaps')||/Cap[ií]tulo/.test(el.textContent))?'cap':'liv';
+    return null}
+  function scaleLiv(c){var s=['L1','L2','L3','L4'],h='<div class="qt-scale">';s.forEach(function(x){h+='<span class="'+(x===c?'on':'')+'"><b>'+x+'</b></span>'});return h+'</div><div class="qt-axis"><span>entrada</span><span>topo</span></div>'}
+  function scalePer(c){var h='<div class="qt-scale per">';PER.slice().reverse().forEach(function(x){h+='<span class="'+(x===c?'on':'')+'"><b>'+x+'</b></span>'});return h+'</div><div class="qt-axis"><span>mais baixo</span><span>mais alto</span></div>'}
+  function html(k,c){
+    if(k==='liv'||k==='cap'){var i=LIV[c]||['',''],pos=c==='LNC'?'':'<p class="qtt-pos">'+({L4:'1º',L3:'2º',L2:'3º',L1:'4º'})[c]+' de 4 estratos</p>';
+      return '<p class="qtt-k">Qualis Livro'+(k==='cap'?' · capítulo':'')+'</p><p class="qtt-h"><b>'+c+'</b> '+i[0]+'</p>'+pos+(c!=='LNC'?scaleLiv(c):'')+'<p class="qtt-d">'+i[1]+(k==='cap'?' A nota vale para o capítulo e é atribuída a seus autores.':'')+'</p><p class="qtt-f">CAPES · No Qualis Livro, o número maior é o melhor.</p>'}
+    if(k==='per'){var p=PER.indexOf(c)+1;return '<p class="qtt-k">Qualis Periódicos</p><p class="qtt-h"><b>'+c+'</b> '+(c==='A1'?'Topo da escala':c.charAt(0)==='A'?'Estrato A':'Estrato '+c.charAt(0))+'</p><p class="qtt-pos">'+p+'º de 9 estratos</p>'+scalePer(c)+'<p class="qtt-f">CAPES · Aqui A1 é o mais alto e C o mais baixo.</p>'}
+    if(k==='ev')return '<p class="qtt-k">Qualis Evento</p><p class="qtt-h"><b>'+c+'</b> '+(c==='E·F'?'Estratos E e F':'Evento classificado pela CAPES')+'</p><p class="qtt-d">Classificação de Eventos 2021–2024, área de Arquitetura, Urbanismo e Design. Trabalhos completos publicados nos anais contam como produção qualificada.</p><p class="qtt-f"><a href="entenda-qualis.html#eventos">Entenda o Qualis Evento →</a></p>';
+    return ''}
+  var cur=null,hideT=null;
+  function show(el){var c=code(el);if(!c)return false;var k=kind(el,c);if(!k)return false;
+    clearTimeout(hideT);cur=el;tip.innerHTML=html(k,c);tip.className='qtip k-'+k;tip.hidden=false;
+    var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,x=r.left+r.width/2-tw/2,y=r.top-th-10,below=false;
+    x=Math.max(10,Math.min(x,innerWidth-tw-10));if(y<10){y=r.bottom+10;below=true}
+    tip.style.left=x+'px';tip.style.top=y+'px';tip.style.setProperty('--ax',(r.left+r.width/2-x)+'px');tip.classList.toggle('below',below);
+    requestAnimationFrame(function(){tip.classList.add('in')});el.classList.add('qt-on');return true}
+  function hide(){hideT=setTimeout(function(){tip.classList.remove('in');tip.hidden=true;if(cur)cur.classList.remove('qt-on');cur=null},120)}
+  var lastTouch=0;document.addEventListener('touchstart',function(){lastTouch=Date.now()},{passive:true,capture:true});
+  document.addEventListener('mouseover',function(e){if(Date.now()-lastTouch<1200)return;var el=e.target.closest&&e.target.closest(SEL);if(el&&el!==cur)show(el);else if(!el&&cur&&!tip.contains(e.target))hide()});
+  tip.addEventListener('mouseenter',function(){clearTimeout(hideT)});tip.addEventListener('mouseleave',hide);
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest(SEL);if(el)show(el)});
+  document.addEventListener('focusout',function(e){if(Date.now()-lastTouch<1200)return;if(cur&&e.target.closest&&e.target.closest(SEL))hide()});
+  // toque: primeiro toque mostra a dica; segundo toque segue o link
+  var touched=null;
+  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);
+    if(el&&matchMedia('(hover: none)').matches){if(touched!==el){e.preventDefault();e.stopPropagation();touched=el;show(el);return}touched=null;return}
+    if(!el&&!tip.contains(e.target)&&cur){touched=null;hide()}},true);
+  addEventListener('scroll',function(){if(cur){tip.classList.remove('in');tip.hidden=true;cur.classList.remove('qt-on');cur=null;touched=null}},{passive:true});
+  [].forEach.call(document.querySelectorAll(SEL),function(el){if(code(el)){el.setAttribute('tabindex',el.getAttribute('tabindex')||'0');el.removeAttribute('title')}});
+})();

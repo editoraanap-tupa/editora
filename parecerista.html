@@ -1221,6 +1221,34 @@ footer .fbr .btxt small{display:block;margin-top:5px;font-size:12.5px;color:var(
 
 .qorg{margin:0 0 10px;font-size:14px;color:var(--ink-2);line-height:1.45}.qorg b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#1F4E79;margin-bottom:2px}
 .qvorg{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+/* v5.6 dica interativa Qualis */
+.qtip{position:fixed;z-index:300;width:280px;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);padding:14px 16px 12px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s;pointer-events:auto}
+.qtip.in{opacity:1;transform:none}
+.qtip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:translateX(-50%) rotate(45deg)}
+.qtip.below::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+.qtip p{margin:0}
+.qtt-k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.qtt-h{font-family:var(--serif);font-size:17px;margin:4px 0 2px!important}.qtt-h b{display:inline-block;min-width:32px;padding:1px 7px;margin-right:4px;border-radius:5px;background:linear-gradient(135deg,#F7DC7A,#D4A62A);color:#4A3305;font-family:var(--sans);font-size:14px;text-align:center}
+.k-ev .qtt-h b{background:linear-gradient(135deg,#E8EEF3,#A9B8C6);color:#1F4E79}
+.k-per .qtt-h b{background:#1F4E79;color:#fff}
+.qtt-pos{font-size:12.5px;font-weight:600;color:var(--green)}
+.qt-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 3px;align-items:end}
+.qt-scale.per{grid-template-columns:repeat(9,1fr)}
+.qt-scale span{display:flex;align-items:flex-end;justify-content:center;border-radius:4px 4px 2px 2px;background:#ECEAE4;color:var(--ink-3);font-size:11px;padding-bottom:3px;transition:background .3s,transform .3s}
+.qt-scale span:nth-child(1){height:18px}.qt-scale span:nth-child(2){height:26px}.qt-scale span:nth-child(3){height:34px}.qt-scale span:nth-child(4){height:42px}
+.qt-scale.per span{height:auto!important;min-height:14px}
+.qt-scale.per span:nth-child(n){height:14px}.qt-scale.per span:nth-child(2){height:18px!important}.qt-scale.per span:nth-child(3){height:22px!important}.qt-scale.per span:nth-child(4){height:26px!important}.qt-scale.per span:nth-child(5){height:30px!important}.qt-scale.per span:nth-child(6){height:34px!important}.qt-scale.per span:nth-child(7){height:38px!important}.qt-scale.per span:nth-child(8){height:42px!important}.qt-scale.per span:nth-child(9){height:46px!important}
+.qt-scale span.on{background:linear-gradient(180deg,#E9C45A,#B98A1F);color:#3a2804;animation:qtpop .45s ease}
+.k-per .qt-scale span.on{background:#1F4E79;color:#fff}
+.qt-scale b{font-size:10.5px}
+@keyframes qtpop{0%{transform:scaleY(.4)}70%{transform:scaleY(1.08)}100%{transform:none}}
+.qt-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.qtt-d{color:var(--ink-2);margin-top:4px!important}
+.qtt-f{margin-top:8px!important;padding-top:7px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3)}.qtt-f a{color:var(--green);font-weight:600;text-decoration:none}
+.medal.qt-on{transform:scale(1.12) rotate(-6deg)}
+.medal{cursor:help}.qchip,.qb,.rv-q,.ps-q span,.evq,.evqtag{cursor:help;transition:transform .2s,box-shadow .2s}
+.qchip.qt-on,.qb.qt-on,.rv-q.qt-on,.ps-q span.qt-on,.evq.qt-on,.evqtag.qt-on{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.qtip,.qt-scale span.on,.medal.qt-on{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -1679,6 +1707,49 @@ window.capaHTML=function(o){
 
 // Selo fora da capa (não cobre informação da capa)
 window.medalRow=function(o,cls){var m=window.medalHTML(o);if(!m)return '';var lab=o.q?'<b>Qualis Livro '+window.qBest(o.q)+'</b><small>CAPES</small>':'<b>Qualis Evento '+String(o.qe).split(' ')[0]+'</b><small>CAPES</small>';if(cls==='big')lab+='<a href="entenda-qualis.html#'+(o.q?'livro':'eventos')+'">O que isso significa?</a>';return '<div class="mrow'+(cls?' '+cls:'')+'">'+m+'<span class="ml">'+lab+'</span></div>'};
+
+// Dica interativa nos selos Qualis: mostra onde o estrato fica na escala da CAPES (livro, capítulo, periódico) ou explica o Qualis Evento.
+(function(){
+  var SEL='.medal,.qchip,.qb,.rv-q,.ps-q span,.evq,.evqtag,.qmed';
+  var LIV={L4:['Estrato mais alto','Obra de referência na área: grande originalidade e excelência editorial.'],L3:['Estrato alto','Contribuição significativa para a área, com qualidade científica e editorial reconhecidas.'],L2:['Estrato intermediário','Obra qualificada, com contribuição para a área e padrões editoriais adequados.'],L1:['Estrato de entrada','Atende aos requisitos de produção científica, com contribuição mais pontual.'],LNC:['Não classificado','Não atende aos critérios mínimos da área.']};
+  var PER=['A1','A2','A3','A4','B1','B2','B3','B4','C'];
+  var tip=document.createElement('div');tip.className='qtip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+  function code(el){var t=(el.textContent||'').replace(/\s+/g,' ');if(/E\s*·\s*F/.test(t))return 'E·F';var m=t.match(/(?:^|[^A-Za-z0-9])(LNC|L[1-4]|[EF][1-4]|A[1-4]|B[1-4])(?![0-9])/)||t.match(/(LNC|L[1-4]|[EF][1-4]|A[1-4]|B[1-4])(?![0-9])/);if(m)return m[1];if(/\bC\b/.test(t)&&el.classList.contains('rv-q'))return 'C';return null}
+  function kind(el,c){
+    if(c==='E·F')return 'ev';
+    if(/^[EF]/.test(c)&&(el.closest('.ev,.evq,.evqtag,.qchip.ev,.qevc,.evs')||/Evento/i.test(el.textContent)))return 'ev';
+    if(/^[ABC]/.test(c))return 'per';
+    if(/^L/.test(c))return (el.closest('.caps,.qcapc,.qcaps')||/Cap[ií]tulo/.test(el.textContent))?'cap':'liv';
+    return null}
+  function scaleLiv(c){var s=['L1','L2','L3','L4'],h='<div class="qt-scale">';s.forEach(function(x){h+='<span class="'+(x===c?'on':'')+'"><b>'+x+'</b></span>'});return h+'</div><div class="qt-axis"><span>entrada</span><span>topo</span></div>'}
+  function scalePer(c){var h='<div class="qt-scale per">';PER.slice().reverse().forEach(function(x){h+='<span class="'+(x===c?'on':'')+'"><b>'+x+'</b></span>'});return h+'</div><div class="qt-axis"><span>mais baixo</span><span>mais alto</span></div>'}
+  function html(k,c){
+    if(k==='liv'||k==='cap'){var i=LIV[c]||['',''],pos=c==='LNC'?'':'<p class="qtt-pos">'+({L4:'1º',L3:'2º',L2:'3º',L1:'4º'})[c]+' de 4 estratos</p>';
+      return '<p class="qtt-k">Qualis Livro'+(k==='cap'?' · capítulo':'')+'</p><p class="qtt-h"><b>'+c+'</b> '+i[0]+'</p>'+pos+(c!=='LNC'?scaleLiv(c):'')+'<p class="qtt-d">'+i[1]+(k==='cap'?' A nota vale para o capítulo e é atribuída a seus autores.':'')+'</p><p class="qtt-f">CAPES · No Qualis Livro, o número maior é o melhor.</p>'}
+    if(k==='per'){var p=PER.indexOf(c)+1;return '<p class="qtt-k">Qualis Periódicos</p><p class="qtt-h"><b>'+c+'</b> '+(c==='A1'?'Topo da escala':c.charAt(0)==='A'?'Estrato A':'Estrato '+c.charAt(0))+'</p><p class="qtt-pos">'+p+'º de 9 estratos</p>'+scalePer(c)+'<p class="qtt-f">CAPES · Aqui A1 é o mais alto e C o mais baixo.</p>'}
+    if(k==='ev')return '<p class="qtt-k">Qualis Evento</p><p class="qtt-h"><b>'+c+'</b> '+(c==='E·F'?'Estratos E e F':'Evento classificado pela CAPES')+'</p><p class="qtt-d">Classificação de Eventos 2021–2024, área de Arquitetura, Urbanismo e Design. Trabalhos completos publicados nos anais contam como produção qualificada.</p><p class="qtt-f"><a href="entenda-qualis.html#eventos">Entenda o Qualis Evento →</a></p>';
+    return ''}
+  var cur=null,hideT=null;
+  function show(el){var c=code(el);if(!c)return false;var k=kind(el,c);if(!k)return false;
+    clearTimeout(hideT);cur=el;tip.innerHTML=html(k,c);tip.className='qtip k-'+k;tip.hidden=false;
+    var r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight,x=r.left+r.width/2-tw/2,y=r.top-th-10,below=false;
+    x=Math.max(10,Math.min(x,innerWidth-tw-10));if(y<10){y=r.bottom+10;below=true}
+    tip.style.left=x+'px';tip.style.top=y+'px';tip.style.setProperty('--ax',(r.left+r.width/2-x)+'px');tip.classList.toggle('below',below);
+    requestAnimationFrame(function(){tip.classList.add('in')});el.classList.add('qt-on');return true}
+  function hide(){hideT=setTimeout(function(){tip.classList.remove('in');tip.hidden=true;if(cur)cur.classList.remove('qt-on');cur=null},120)}
+  var lastTouch=0;document.addEventListener('touchstart',function(){lastTouch=Date.now()},{passive:true,capture:true});
+  document.addEventListener('mouseover',function(e){if(Date.now()-lastTouch<1200)return;var el=e.target.closest&&e.target.closest(SEL);if(el&&el!==cur)show(el);else if(!el&&cur&&!tip.contains(e.target))hide()});
+  tip.addEventListener('mouseenter',function(){clearTimeout(hideT)});tip.addEventListener('mouseleave',hide);
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest(SEL);if(el)show(el)});
+  document.addEventListener('focusout',function(e){if(Date.now()-lastTouch<1200)return;if(cur&&e.target.closest&&e.target.closest(SEL))hide()});
+  // toque: primeiro toque mostra a dica; segundo toque segue o link
+  var touched=null;
+  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest(SEL);
+    if(el&&matchMedia('(hover: none)').matches){if(touched!==el){e.preventDefault();e.stopPropagation();touched=el;show(el);return}touched=null;return}
+    if(!el&&!tip.contains(e.target)&&cur){touched=null;hide()}},true);
+  addEventListener('scroll',function(){if(cur){tip.classList.remove('in');tip.hidden=true;cur.classList.remove('qt-on');cur=null;touched=null}},{passive:true});
+  [].forEach.call(document.querySelectorAll(SEL),function(el){if(code(el)){el.setAttribute('tabindex',el.getAttribute('tabindex')||'0');el.removeAttribute('title')}});
+})();
 </script>
 <script>// Cadastro de pareceristas. Sem servidor: monta o e-mail para editoraanap@gmail.com.
 // Para receber direto numa planilha, coloque aqui a URL de um formulário (Formspree, Google Apps Script etc.).
